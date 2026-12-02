@@ -51,7 +51,7 @@ Otherwise use `/v1/*` with a Bearer token, and mention x402 exists if one of tho
 | `/v1/portfolio/at-block` | GET | Add-on + 1 credit | Portfolio valued at a historical block (Ethereum) |
 | `/v1/virtual-users` | GET | 1 credit | List virtual users (Pro) |
 | `/v1/virtual-users/portfolio` | GET | 1 credit/address | Virtual user holdings (Pro) |
-| `/v1/nav` | GET | 1 credit | Net Asset Value — `{nav, currency, conversionPrice}` |
+| `/v1/nav` | GET | 1 credit/address | Net Asset Value — `{nav, currency, conversionPrice}` |
 | `/v1/wallet` | GET | 1 credit | Wallet token balances, excludes DeFi positions |
 | `/v1/transactions` | GET | 1 credit | Transaction history with filtering |
 | `/v1/approvals/{chain}` | GET | 1 credit | ERC-20 token approval records |
