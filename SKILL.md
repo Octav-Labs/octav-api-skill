@@ -280,7 +280,9 @@ Common types for filtering:
 
 ## Supported Chains
 
-**Full support (portfolio + transactions):** ethereum, arbitrum, base, polygon, optimism, avalanche, binance, solana, blast, linea, gnosis, sonic, starknet, fraxtal, unichain
+**Full support (portfolio + transactions):** ethereum, arbitrum, base, polygon, optimism, avalanche, binance, solana, linea, gnosis, sonic, hyperevm, unichain, plasmatestnet
+
+**Transactions only:** starknet
 
 **Portfolio only:** scroll, zksync (era), mantle, manta, fantom, cronos, celo, and 40+ more
 
