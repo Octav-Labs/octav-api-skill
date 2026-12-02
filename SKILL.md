@@ -284,8 +284,6 @@ Common types for filtering:
 
 **Full support (portfolio + transactions):** ethereum, arbitrum, base, polygon, optimism, avalanche, binance, solana, linea, gnosis, sonic, hyperevm, unichain, plasmatestnet
 
-**Transactions only:** starknet
-
 **Portfolio only:** blast, fraxtal, scroll, zksync (era), mantle, manta, fantom, cronos, celo, and 40+ more
 
 Use chain keys in `networks` filter: `?networks=ethereum,arbitrum,base`
