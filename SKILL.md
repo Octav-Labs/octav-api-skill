@@ -95,7 +95,7 @@ const response = await fetch(
   `https://api.octav.fi/v1/portfolio?addresses=${address}`,
   { headers: { 'Authorization': `Bearer ${apiKey}` } }
 );
-const portfolio = await response.json();
+const [portfolio] = await response.json(); // an array holding one portfolio
 // portfolio.networth, portfolio.assetByProtocols, portfolio.chains
 ```
 
@@ -105,20 +105,22 @@ const portfolio = await response.json();
 - `includeExplorerUrls`: Include block explorer URLs (default: false)
 - `waitForSync`: Wait for fresh data if stale (default: false)
 
-**Response structure:**
+**Response structure (an array holding one portfolio):**
 ```json
-{
-  "address": "0x...",
-  "networth": "45231.89",
-  "assetByProtocols": {
-    "wallet": { "key": "wallet", "name": "Wallet", "value": "12453.20", "assets": [...] },
-    "aave_v3": { "key": "aave_v3", "name": "Aave V3", "value": "8934.12", "assets": [...] }
-  },
-  "chains": {
-    "ethereum": { "value": "25123.45", "protocols": [...] },
-    "arbitrum": { "value": "20108.44", "protocols": [...] }
+[
+  {
+    "address": "0x...",
+    "networth": "45231.89",
+    "assetByProtocols": {
+      "wallet": { "key": "wallet", "name": "Wallet", "value": "12453.20", "assets": [...] },
+      "aave_v3": { "key": "aave_v3", "name": "Aave V3", "value": "8934.12", "assets": [...] }
+    },
+    "chains": {
+      "ethereum": { "value": "25123.45", "protocols": [...] },
+      "arbitrum": { "value": "20108.44", "protocols": [...] }
+    }
   }
-}
+]
 ```
 
 ### Nav (Net Asset Value)
@@ -177,9 +179,9 @@ const response = await fetch(
 - `tokenId`: Filter by NFT token ID
 - `initialSearchText`: Full-text search in assets
 
-**Response (array of transactions):**
+**Response (object with a `transactions` array):**
 ```json
-[{
+{ "transactions": [{
   "hash": "0xa1b2c3...",
   "timestamp": "1699012800",
   "chain": { "key": "ethereum", "name": "Ethereum" },
@@ -189,7 +191,7 @@ const response = await fetch(
   "feesFiat": "7.12",
   "assetsIn": [{ "symbol": "WETH", "amount": "1.5", "value": "4800.00" }],
   "assetsOut": [{ "symbol": "USDC", "amount": "4795.23", "value": "4795.23" }]
-}]
+}] }
 ```
 
 ### Sync Transactions
@@ -284,7 +286,7 @@ Common types for filtering:
 
 **Transactions only:** starknet
 
-**Portfolio only:** scroll, zksync (era), mantle, manta, fantom, cronos, celo, and 40+ more
+**Portfolio only:** blast, fraxtal, scroll, zksync (era), mantle, manta, fantom, cronos, celo, and 40+ more
 
 Use chain keys in `networks` filter: `?networks=ethereum,arbitrum,base`
 
@@ -321,7 +323,7 @@ async function fetchWithRetry(url, options, maxRetries = 3) {
 
 ## Cost Optimization
 
-1. **One address per call:** every address costs 1 credit, batched or not. Only `/v1/nav` and `/v1/virtual-users/portfolio` accept a comma-separated list (up to 50); the other wallet endpoints take one address
+1. **One address per call:** wallet data endpoints cost 1 credit per address, batched or not. Only `/v1/nav` and `/v1/virtual-users/portfolio` accept a comma-separated list (up to 50); the other wallet endpoints take one address. `/v1/status` is free, and `/v1/sync-transactions` adds 1 credit per 250 transactions indexed
 2. **Use free endpoints:** `/v1/status`, `/v1/credits`, `/v1/chains`, and `/v1/chains/{chainKey}/protocols` cost nothing
 3. **Filter on server:** Use `networks`, `txTypes` params vs client filtering
 4. **Cache results:** Portfolio cached 1 minute, transactions 10 minutes
